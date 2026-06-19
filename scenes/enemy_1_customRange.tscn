@@ -1,0 +1,197 @@
+[gd_scene load_steps=27 format=3 uid="uid://fvgpcsm2h5nm"]
+
+[ext_resource type="Script" uid="uid://dd7yqxlv3irr7" path="res://scripts/enemy_1.gd" id="1_1nlbi"]
+[ext_resource type="Texture2D" uid="uid://dwgtfxmc1dsjo" path="res://assets/img/Ziche/Ziche__Ataque_0.png" id="2_ab457"]
+[ext_resource type="Texture2D" uid="uid://dpioap7bcln8p" path="res://assets/img/Ziche/Ziche__Ataque_1.png" id="3_jq5kj"]
+[ext_resource type="Texture2D" uid="uid://cgik50jl85amf" path="res://assets/img/Ziche/Ziche__Death_0.png" id="4_ctqp3"]
+[ext_resource type="Texture2D" uid="uid://dbto5x50gwgpp" path="res://assets/img/Ziche/Ziche__Death_1.png" id="5_5os0d"]
+[ext_resource type="Texture2D" uid="uid://djnqmcw8utroe" path="res://assets/img/Ziche/Ziche__Hurt_1.png" id="6_yipvi"]
+[ext_resource type="Texture2D" uid="uid://cl23mf5j75jyq" path="res://assets/img/Ziche/Ziche__Hurt_0.png" id="7_1x3vd"]
+[ext_resource type="AudioStream" uid="uid://bj2543vduipa2" path="res://assets/sound/attack_hit.wav" id="7_o8xwt"]
+[ext_resource type="Texture2D" uid="uid://kohnfpux3utq" path="res://assets/img/Ziche/Ziche__IDLE_0.png" id="8_k3c53"]
+[ext_resource type="AudioStream" uid="uid://43hb83e5omms" path="res://assets/sound/attack.wav" id="8_t22le"]
+[ext_resource type="AudioStream" uid="uid://bi5wbna2aygui" path="res://assets/sound/footstep.wav" id="9_agcsc"]
+[ext_resource type="Texture2D" uid="uid://bwwu81bqjln6s" path="res://assets/img/Ziche/Ziche__IDLE_1.png" id="9_fq5ty"]
+[ext_resource type="Texture2D" uid="uid://dwjnogjpwcxe7" path="res://assets/img/Ziche/Ziche_run2_Run_1.png" id="10_i5ksb"]
+[ext_resource type="Texture2D" uid="uid://t45m82hxpfbv" path="res://assets/img/Ziche/Ziche_run2_Run_2.png" id="11_y0pva"]
+[ext_resource type="Texture2D" uid="uid://cxwgtmd1jwnul" path="res://assets/img/Ziche/Ziche_run2_Run_3.png" id="12_6c0y3"]
+[ext_resource type="Texture2D" uid="uid://be6aojrxoqera" path="res://assets/img/Ziche/Ziche_run2_Run_4.png" id="13_d57q0"]
+[ext_resource type="Texture2D" uid="uid://b803kvnblcdot" path="res://assets/img/Ziche/Ziche_run2_Run_0.png" id="14_lx1f3"]
+[ext_resource type="Texture2D" uid="uid://btfvb60do88jx" path="res://assets/img/SuriGames_v2.png" id="21_jq5kj"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_67oir"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_ab457")
+}, {
+"duration": 3.0,
+"texture": ExtResource("3_jq5kj")
+}],
+"loop": false,
+"name": &"attack",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 3.0,
+"texture": ExtResource("4_ctqp3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_5os0d")
+}],
+"loop": false,
+"name": &"death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_yipvi")
+}, {
+"duration": 2.0,
+"texture": ExtResource("7_1x3vd")
+}],
+"loop": false,
+"name": &"hurt",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_k3c53")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_fq5ty")
+}],
+"loop": false,
+"name": &"idle",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_i5ksb")
+}, {
+"duration": 0.5,
+"texture": ExtResource("11_y0pva")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_6c0y3")
+}, {
+"duration": 0.8,
+"texture": ExtResource("13_d57q0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_lx1f3")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 10.0
+}]
+
+[sub_resource type="Gradient" id="Gradient_ur7pv"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_6kyoo"]
+gradient = SubResource("Gradient_ur7pv")
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_610hm"]
+blend_mode = 1
+light_mode = 2
+
+[sub_resource type="Gradient" id="Gradient_3v2ag"]
+offsets = PackedFloat32Array(0, 0.652482)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_fn00d"]
+gradient = SubResource("Gradient_3v2ag")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hcr21"]
+size = Vector2(27.5, 40.3333)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6nrqq"]
+size = Vector2(34.1667, 16.6667)
+
+[node name="Enemy_1_Custom" type="CharacterBody2D" node_paths=PackedStringArray("animated_sprite", "Collision_body") groups=["Enemy"]]
+z_index = 1
+scale = Vector2(1.2, 1.2)
+collision_layer = 32
+collision_mask = 2640
+script = ExtResource("1_1nlbi")
+health = 99
+walk_speed = 150.0
+danio_a_aliados = 40
+attack_range = 45.0
+pre_attack_delay = 0.02
+idle_duration = 0.5
+attack_knockback = 180.0
+custom_detection_range = 800.0
+use_custom_range = true
+animated_sprite = NodePath("Enemy2")
+Collision_body = NodePath("Body")
+metadata/_edit_group_ = true
+
+[node name="Enemy2" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -28.3333)
+scale = Vector2(0.35, 0.35)
+sprite_frames = SubResource("SpriteFrames_67oir")
+animation = &"attack"
+autoplay = "idle"
+frame = 1
+frame_progress = 1.0
+
+[node name="PointLight2D" type="PointLight2D" parent="Enemy2"]
+visible = false
+color = Color(1, 1, 1, 0)
+energy = 1.4
+texture = SubResource("GradientTexture2D_6kyoo")
+texture_scale = 2.0
+height = 512.0
+
+[node name="Light" type="Sprite2D" parent="Enemy2/PointLight2D"]
+modulate = Color(0.0313726, 0.207843, 0.0313726, 0.490196)
+material = SubResource("CanvasItemMaterial_610hm")
+texture = SubResource("GradientTexture2D_fn00d")
+
+[node name="Body" type="CollisionShape2D" parent="."]
+position = Vector2(1.66667, -20.6667)
+shape = SubResource("RectangleShape2D_hcr21")
+
+[node name="AttackHit" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_o8xwt")
+volume_db = -12.0
+bus = &"SFX"
+
+[node name="AttackArea" type="Area2D" parent="."]
+collision_layer = 128
+collision_mask = 10758
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea"]
+position = Vector2(-29.5833, -13.3333)
+shape = SubResource("RectangleShape2D_6nrqq")
+
+[node name="SuriGamesV2" type="Sprite2D" parent="AttackArea"]
+visible = false
+modulate = Color(1, 1, 1, 0.678431)
+position = Vector2(-33.75, -17.9167)
+scale = Vector2(0.0951718, 0.0708812)
+texture = ExtResource("21_jq5kj")
+
+[node name="Attack" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("8_t22le")
+volume_db = -4.0
+pitch_scale = 0.6
+bus = &"SFX"
+
+[node name="Steps" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("9_agcsc")
+volume_db = -20.0
+pitch_scale = 0.7
+bus = &"SFX"
+
+[node name="Label" type="Label" parent="."]
+offset_left = -4.16667
+offset_top = -35.0
+offset_right = 99.8334
+offset_bottom = -12.0
+scale = Vector2(0.11072, 0.143492)
+text = "Range seeker"

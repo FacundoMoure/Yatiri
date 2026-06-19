@@ -1,4 +1,4 @@
-[gd_scene load_steps=58 format=3 uid="uid://cwifmrlq3q17b"]
+[gd_scene load_steps=59 format=3 uid="uid://cwifmrlq3q17b"]
 
 [ext_resource type="Script" uid="uid://djjpo1k7crm8d" path="res://scripts/player.gd" id="1_g2els"]
 [ext_resource type="Texture2D" uid="uid://coqfou4yitgb5" path="res://assets/img/Legacy-Fantasy - High Forest 2.3/Character/Attack-01/Attack-01-Sheet.png" id="2_dqkch"]
@@ -269,21 +269,21 @@ animations = [{
 "speed": 8.0
 }]
 
-[sub_resource type="Gradient" id="Gradient_ur7pv"]
+[sub_resource type="Gradient" id="Gradient_d2wvv"]
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_y4r1p"]
-gradient = SubResource("Gradient_ur7pv")
+gradient = SubResource("Gradient_d2wvv")
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_d2wvv"]
 blend_mode = 1
 light_mode = 2
 
-[sub_resource type="Gradient" id="Gradient_y4r1p"]
+[sub_resource type="Gradient" id="Gradient_3v2ag"]
 offsets = PackedFloat32Array(0, 0.652482)
 colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_jej6c"]
-gradient = SubResource("Gradient_y4r1p")
+gradient = SubResource("Gradient_3v2ag")
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 
@@ -292,7 +292,7 @@ radius = 8.0
 height = 48.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tuyoq"]
-size = Vector2(26, 28)
+size = Vector2(36, 28)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hax0n"]
 atlas = ExtResource("11_3v2ag")
@@ -337,12 +337,18 @@ animations = [{
 "speed": 4.0
 }]
 
-[node name="Player" type="CharacterBody2D" groups=["Player"]]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d2wvv"]
+size = Vector2(27, 20)
+
+[node name="Player" type="CharacterBody2D" groups=["Player", "Player_Body"]]
 collision_layer = 2
-collision_mask = 1417
+collision_mask = 393
 script = ExtResource("1_g2els")
 attack_knockback = 50.0
 flash_duration = 0.6
+run_duration = 7.0
+danio_a_enemigo = 50
+danio_a_muralla = 2
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 z_index = 4
@@ -380,7 +386,8 @@ offset_bottom = -20.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="Player_Body" type="CollisionShape2D" parent="."]
+scale = Vector2(1, 1.00796)
 shape = SubResource("CapsuleShape2D_u8vuu")
 
 [node name="Camera2D" type="Camera2D" parent="."]
@@ -395,26 +402,30 @@ script = ExtResource("6_ur7pv")
 [node name="Attack" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("5_qlg0r")
 volume_db = -12.0
+bus = &"SFX"
 
 [node name="Steps" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("6_tuyoq")
 volume_db = -22.0
+bus = &"SFX"
 
 [node name="AttackArea" type="Area2D" parent="."]
 collision_layer = 64
 collision_mask = 288
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea"]
-position = Vector2(20, 1)
+[node name="AttackShape" type="CollisionShape2D" parent="AttackArea"]
+position = Vector2(25, 1)
 shape = SubResource("RectangleShape2D_tuyoq")
 
 [node name="AttackHit" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("7_fjrip")
 volume_db = -12.0
+bus = &"SFX"
 
 [node name="Magic" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("11_d2wvv")
 volume_db = -12.0
+bus = &"SFX"
 
 [node name="Exhala" type="AnimatedSprite2D" parent="."]
 position = Vector2(29, -13)
@@ -423,3 +434,20 @@ scale = Vector2(0.1, 0.1)
 sprite_frames = SubResource("SpriteFrames_giy8y")
 autoplay = "default"
 frame_progress = 0.911584
+
+[node name="ActionArea" type="Area2D" parent="."]
+collision_layer = 4096
+collision_mask = 4096
+
+[node name="ActionShape" type="CollisionShape2D" parent="ActionArea"]
+position = Vector2(1.5, 0)
+scale = Vector2(0.994141, 1.00514)
+shape = SubResource("RectangleShape2D_d2wvv")
+
+[node name="Label" type="Label" parent="."]
+offset_left = -4.0
+offset_top = -40.0
+offset_right = 17.0
+offset_bottom = -17.0
+scale = Vector2(0.603249, 0.450646)
+text = "##"

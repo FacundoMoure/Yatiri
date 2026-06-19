@@ -1,13 +1,17 @@
-[gd_scene load_steps=29 format=3 uid="uid://bxwyycl75xmc8"]
+[gd_scene load_steps=31 format=3 uid="uid://bxwyycl75xmc8"]
 
+[ext_resource type="Script" uid="uid://rb8yr4dp0olp" path="res://scripts/muralla_tribu_3.gd" id="1_c0sp2"]
 [ext_resource type="Shader" uid="uid://d2s77gebv4ra8" path="res://shaders/damage.gdshader" id="1_ism1i"]
-[ext_resource type="Script" uid="uid://ks0441tp47hn" path="res://scripts/muralla_tribu.gd" id="1_yldxc"]
+[ext_resource type="Texture2D" uid="uid://c0h0fm475agid" path="res://assets/img/Muralla Enemiga/murallaa_rota.png" id="3_c0sp2"]
 [ext_resource type="Texture2D" uid="uid://dd6wm8kdppytc" path="res://assets/img/Yatiri/Escenario/Empaladiza.png" id="3_yldxc"]
 [ext_resource type="AudioStream" uid="uid://bj2543vduipa2" path="res://assets/sound/attack_hit.wav" id="4_rdskk"]
 [ext_resource type="Texture2D" uid="uid://brfapmc4fr52m" path="res://assets/img/Explotion.png" id="5_1e087"]
 [ext_resource type="AudioStream" uid="uid://beil22emq2366" path="res://assets/sound/magic.wav" id="6_ixsww"]
 
-[sub_resource type="Shader" id="Shader_ixsww"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c0sp2"]
+size = Vector2(176, 20)
+
+[sub_resource type="Shader" id="Shader_c0sp2"]
 code = "shader_type canvas_item;
 
 // 🔹 Export para manejar desde el inspector de Godot
@@ -31,7 +35,7 @@ void fragment() {
 "
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_rdskk"]
-shader = SubResource("Shader_ixsww")
+shader = SubResource("Shader_c0sp2")
 shader_parameter/effect_enabled = false
 shader_parameter/flash_color = Color(1, 1, 1, 1)
 shader_parameter/base_color = Color(0.851769, 0.851769, 0.851769, 1)
@@ -42,11 +46,11 @@ shader_parameter/effect_enabled = false
 shader_parameter/flash_color = Color(1, 1, 1, 1)
 shader_parameter/base_color = Color(0.892034, 0.892034, 0.892034, 1)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_1e087"]
-size = Vector2(179, 120)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yldxc"]
-size = Vector2(169, 127)
+size = Vector2(23, 128.396)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1e087"]
+size = Vector2(118, 126)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ixsww"]
 atlas = ExtResource("5_1e087")
@@ -168,22 +172,39 @@ animations = [{
 "speed": 16.0
 }]
 
-[node name="MurallaTribu" type="Area2D" groups=["Muralla"]]
+[node name="MurallaTribu" type="Area2D" node_paths=PackedStringArray("sprite_normal", "sprite_destruido", "muralla_area_collision", "static_body", "static_collision", "texto_vida", "repair_label") groups=["Area2D_Muralla", "Muralla"]]
 collision_layer = 512
-collision_mask = 1184
-script = ExtResource("1_yldxc")
-health = 10
+collision_mask = 5282
+script = ExtResource("1_c0sp2")
+sprite_normal = NodePath("Muralla")
+sprite_destruido = NodePath("MurallaRota")
+muralla_area_collision = NodePath("MurallaCollision")
+static_body = NodePath("StaticBody2D")
+static_collision = NodePath("StaticBody2D/StaticCollision")
+texto_vida = NodePath("HealthLabel")
+repair_label = NodePath("RepairLabel")
+
+[node name="RepairShape" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_c0sp2")
 
 [node name="Muralla" type="Sprite2D" parent="."]
 y_sort_enabled = true
 texture_filter = 1
 material = SubResource("ShaderMaterial_rdskk")
-position = Vector2(16, -8)
+position = Vector2(0, -13)
 scale = Vector2(3.5, 3.5)
 texture = ExtResource("3_yldxc")
 flip_h = true
 
+[node name="MurallaRota" type="Sprite2D" parent="."]
+visible = false
+texture_filter = 1
+position = Vector2(-2, -7)
+scale = Vector2(3.41304, 3.16981)
+texture = ExtResource("3_c0sp2")
+
 [node name="Muralla2" type="Sprite2D" parent="."]
+visible = false
 z_index = -1
 texture_filter = 1
 material = SubResource("ShaderMaterial_ixsww")
@@ -191,33 +212,51 @@ position = Vector2(-50, -17)
 scale = Vector2(4, 4)
 texture = ExtResource("3_yldxc")
 
-[node name="MurallaCollision" type="CollisionShape2D" parent="." groups=["Muralla"]]
-position = Vector2(-20.5, -7)
-shape = SubResource("RectangleShape2D_1e087")
-
-[node name="StaticBody2D" type="StaticBody2D" parent="." groups=["Muralla"]]
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+scale = Vector2(3, 0.96)
 collision_layer = 512
-collision_mask = 128
+collision_mask = 1056
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
-position = Vector2(-22.5, 0.5)
+[node name="StaticCollision" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(0.500001, -10.0312)
 shape = SubResource("RectangleShape2D_yldxc")
 debug_color = Color(0.710027, 0.479654, 0.221773, 0.42)
+
+[node name="MurallaCollision" type="CollisionShape2D" parent="." groups=["Muralla"]]
+position = Vector2(-1, -9)
+shape = SubResource("RectangleShape2D_1e087")
 
 [node name="Hit" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("4_rdskk")
 volume_db = -12.0
 pitch_scale = 0.6
+bus = &"SFX"
 
 [node name="Explotion" type="AnimatedSprite2D" parent="."]
+visible = false
 texture_filter = 1
-position = Vector2(18, -10)
-scale = Vector2(3, 3)
+position = Vector2(-5, -18)
+scale = Vector2(2.90625, 2.73438)
 sprite_frames = SubResource("SpriteFrames_ypjjx")
 frame = 15
 frame_progress = 1.0
 
 [node name="Explotion2" type="AudioStreamPlayer2D" parent="."]
+visible = false
 stream = ExtResource("6_ixsww")
 volume_db = -16.0
 pitch_scale = 0.6
+
+[node name="RepairLabel" type="Label" parent="."]
+offset_left = -33.0
+offset_top = -136.0
+offset_right = 7.0
+offset_bottom = -113.0
+
+[node name="HealthLabel" type="Label" parent="."]
+offset_left = -2.0
+offset_top = -119.0
+offset_right = 23.0
+offset_bottom = -70.0
+text = "xx
+"

@@ -1,11 +1,10 @@
 extends Area2D
-
+class_name Base_Enemiga
 signal muralla_destruida
 
 @export var health: int = 100
 @onready var hut_enemigo: Sprite2D = $HutEnemigo
 @onready var collision: CollisionShape2D = $CollisionShape2D
-
 
 var damage_flash_count: int = 2       
 var damage_flash_duration: float = 0.1 
@@ -19,11 +18,12 @@ func _ready() -> void:
 	add_child(flash_timer)
 	flash_timer.timeout.connect(_on_flash_timer_timeout)
 
-func take_damage(amount: int) -> void:
+func take_damage(amount: int,knock:Vector2= Vector2(0,0)) -> void:
 	if health <= 0:
 		return
 
 	health -= amount
+	$Label.text = "Vida: " +str(health)
 	if health <= 0:
 		_on_destroyed()
 	else:
@@ -47,6 +47,8 @@ func _on_flash_timer_timeout() -> void:
 
 func _on_destroyed() -> void:
 	
+	Global.cumplir_objetivo(6)
+	Global.pause()
 	await get_tree().create_timer(0.1).timeout
 	emit_signal("muralla_destruida")
 	$Explotion2.play()
@@ -58,8 +60,9 @@ func _on_destroyed() -> void:
 	await $Explotion.animation_finished
 	$Explotion.hide()
 
-	await get_tree().create_timer(6).timeout
+	await get_tree().create_timer(4).timeout
 	Global.game_result_text = "¡Ganaste!\n\n¿Jugar de nuevo?"
 	get_tree().change_scene_to_file("res://scenes/game_over_screen.tscn")
-
-	queue_free()
+	
+	remove_from_group("Hut Enemigo")
+	#queue_free()

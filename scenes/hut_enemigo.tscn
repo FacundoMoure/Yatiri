@@ -1,12 +1,11 @@
 [gd_scene load_steps=29 format=3 uid="uid://umlahfsnucks"]
 
-[ext_resource type="PackedScene" uid="uid://dffibcq8yx4ff" path="res://scenes/muralla_enemiga.tscn" id="1_cvp08"]
 [ext_resource type="Script" uid="uid://h8srdepcwyf3" path="res://scripts/hut_enemigo.gd" id="1_xwguj"]
 [ext_resource type="Shader" uid="uid://d2s77gebv4ra8" path="res://shaders/damage.gdshader" id="2_2cm1h"]
 [ext_resource type="Texture2D" uid="uid://d3t557u8vj610" path="res://assets/img/Yatiri/Escenario/Baseenemiga_rota.png" id="3_g5tuq"]
-[ext_resource type="Texture2D" uid="uid://dd6wm8kdppytc" path="res://assets/img/Yatiri/Escenario/Empaladiza.png" id="4_d1gb5"]
 [ext_resource type="AudioStream" uid="uid://beil22emq2366" path="res://assets/sound/magic.wav" id="6_2cm1h"]
 [ext_resource type="Texture2D" uid="uid://brfapmc4fr52m" path="res://assets/img/Explotion.png" id="6_g5tuq"]
+[ext_resource type="Texture2D" uid="uid://bsynl3770v1uq" path="res://assets/img/Muralla Enemiga/Muralla_enemiga.png" id="7_g5tuq"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_x2tlc"]
 shader = ExtResource("2_2cm1h")
@@ -17,8 +16,8 @@ shader_parameter/base_color = Color(0.568973, 0.568973, 0.568973, 1)
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_2cm1h"]
 load_path = "res://.godot/imported/base_enemiga.png-1cfd90e13ad79b40eb248960055d074d.ctex"
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_xwguj"]
-size = Vector2(397, 135)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g5tuq"]
+size = Vector2(179.906, 95.25)
 
 [sub_resource type="Gradient" id="Gradient_1h3n2"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.619608)
@@ -143,34 +142,40 @@ animations = [{
 "speed": 15.0
 }]
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_npd4q"]
+shader = ExtResource("2_2cm1h")
+shader_parameter/effect_enabled = false
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/base_color = Color(1, 1, 1, 1)
+
 [node name="HutEnemigo" type="Area2D" groups=["Hut Enemigo"]]
 collision_layer = 256
-collision_mask = 66
+collision_mask = 8278
 script = ExtResource("1_xwguj")
+health = 500
 
 [node name="HutEnemigo" type="Sprite2D" parent="."]
 modulate = Color(0.442911, 0.442911, 0.442911, 1)
 texture_filter = 1
 material = SubResource("ShaderMaterial_x2tlc")
-position = Vector2(91, -14)
+position = Vector2(36, -104)
 scale = Vector2(3.5, 3.5)
 texture = SubResource("CompressedTexture2D_2cm1h")
 
 [node name="HutEnemigoRoto" type="Sprite2D" parent="."]
-visible = false
 modulate = Color(0.442911, 0.442911, 0.442911, 1)
 texture_filter = 1
 material = SubResource("ShaderMaterial_x2tlc")
-position = Vector2(91, -14)
+position = Vector2(37, -108)
 scale = Vector2(3.5, 3.5)
 texture = ExtResource("3_g5tuq")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(77.5, 20.5)
-shape = SubResource("RectangleShape2D_xwguj")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." groups=["Hut Enemigo"]]
+position = Vector2(-127.953, -33)
+shape = SubResource("RectangleShape2D_g5tuq")
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="."]
-position = Vector2(104, 104)
+position = Vector2(0, 1)
 amount = 40
 lifetime = 0.8
 speed_scale = 0.2
@@ -183,31 +188,11 @@ gravity = Vector2(0, -800)
 scale_amount_max = 2.0
 color_ramp = SubResource("Gradient_1h3n2")
 
-[node name="MurallaEnemiga" parent="." instance=ExtResource("1_cvp08")]
-position = Vector2(-547, 39)
-
-[node name="Sprite2D2" type="Sprite2D" parent="."]
-visible = false
-z_index = -1
-texture_filter = 1
-position = Vector2(-402, 30)
-scale = Vector2(3, 3)
-texture = ExtResource("4_d1gb5")
-
-[node name="Sprite2D3" type="Sprite2D" parent="."]
-visible = false
-modulate = Color(0.755386, 0.755386, 0.755386, 1)
-z_index = -1
-texture_filter = 1
-position = Vector2(244, 25)
-scale = Vector2(3, 3)
-texture = ExtResource("4_d1gb5")
-
 [node name="Explotion" type="AnimatedSprite2D" parent="."]
 visible = false
 texture_filter = 1
-position = Vector2(-71, 20)
-scale = Vector2(3, 3)
+position = Vector2(-5, -83)
+scale = Vector2(4.70313, 3)
 sprite_frames = SubResource("SpriteFrames_npd4q")
 frame = 15
 frame_progress = 1.0
@@ -216,3 +201,28 @@ frame_progress = 1.0
 stream = ExtResource("6_2cm1h")
 volume_db = -15.0
 pitch_scale = 0.6
+
+[node name="Muralla2" type="Sprite2D" parent="."]
+z_index = -4
+texture_filter = 1
+material = SubResource("ShaderMaterial_npd4q")
+position = Vector2(-200, -53)
+scale = Vector2(2.73451, 2.8195)
+texture = ExtResource("7_g5tuq")
+flip_h = true
+
+[node name="Muralla3" type="Sprite2D" parent="."]
+z_index = -4
+texture_filter = 1
+material = SubResource("ShaderMaterial_npd4q")
+position = Vector2(228, -58)
+scale = Vector2(2.73451, 2.8195)
+texture = ExtResource("7_g5tuq")
+flip_h = true
+
+[node name="Label" type="Label" parent="."]
+offset_left = -20.0
+offset_top = -235.0
+offset_right = 20.0
+offset_bottom = -212.0
+text = "Vida:"

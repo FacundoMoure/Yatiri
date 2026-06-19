@@ -264,14 +264,15 @@ knockback_force = 100.0
 knockback_friction = 800.0
 damage_flash_time = 0.4
 flash_duration = 0.8
+intervalo_ataque = 0.05
+rango_ataque = 500.0
 metadata/_edit_group_ = true
 
 [node name="AnimatedSprite2D" parent="." index="0"]
 z_index = 2
+position = Vector2(-0.09091, -8.09091)
+scale = Vector2(0.997159, 1.25284)
 sprite_frames = SubResource("SpriteFrames_ejvcm")
-animation = &"hurt"
-frame = 3
-frame_progress = 1.0
 
 [node name="Light" parent="AnimatedSprite2D" index="1"]
 material = SubResource("ShaderMaterial_vlvv2")

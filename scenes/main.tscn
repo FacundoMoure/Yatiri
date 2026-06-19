@@ -1,28 +1,84 @@
-[gd_scene load_steps=29 format=4 uid="uid://dwrah6o3ea43a"]
+[gd_scene load_steps=50 format=4 uid="uid://dwrah6o3ea43a"]
 
 [ext_resource type="Script" uid="uid://cy1jfvpk34272" path="res://scripts/main.gd" id="1_o5qli"]
 [ext_resource type="Texture2D" uid="uid://b7gqby3jeqjbv" path="res://assets/img/Legacy-Fantasy - High Forest 2.3/Assets/Tiles.png" id="2_0wfyh"]
 [ext_resource type="PackedScene" uid="uid://cw3w7ubl15l72" path="res://scenes/transition_control.tscn" id="2_2wyq8"]
-[ext_resource type="PackedScene" uid="uid://cwifmrlq3q17b" path="res://scenes/player.tscn" id="3_sugp2"]
+[ext_resource type="Script" uid="uid://dmf1eu0uj560t" path="res://scripts/objetivos.gd" id="2_5he1u"]
+[ext_resource type="Script" uid="uid://dk5uvb0ovvles" path="res://scripts/Quest.gd" id="2_c6pm6"]
+[ext_resource type="PackedScene" uid="uid://bn2v6avrhb4hj" path="res://scenes/granja_milicia_2.tscn" id="3_fuf3a"]
 [ext_resource type="Texture2D" uid="uid://bug2pak5p1j2e" path="res://assets/img/parallax/parallax-00.png" id="4_o6xl0"]
+[ext_resource type="PackedScene" uid="uid://b4q75gshq3hib" path="res://scenes/granja_milicia_3.tscn" id="4_pibwh"]
 [ext_resource type="Script" uid="uid://31j1lwvdnq2u" path="res://scripts/clouds.gd" id="5_85g3d"]
 [ext_resource type="Texture2D" uid="uid://c43r50yqcdch7" path="res://assets/img/parallax/parallax-01.png" id="5_tipki"]
-[ext_resource type="PackedScene" uid="uid://dtc54osiii58s" path="res://scenes/archer.tscn" id="10_choun"]
+[ext_resource type="PackedScene" uid="uid://dyyddp7l1ifde" path="res://scenes/player_Chaman.tscn" id="10_fuf3a"]
 [ext_resource type="Texture2D" uid="uid://b1bikqe8twap4" path="res://assets/img/parallax/parallax-nuevo-1.png" id="10_og1vs"]
-[ext_resource type="Script" uid="uid://dgpl4g1fu1j8l" path="res://scripts/enemy_spawner.gd" id="11_dp3eg"]
 [ext_resource type="Shader" uid="uid://c1gj8md3dnj1u" path="res://shaders/blur.gdshader" id="11_fv21b"]
 [ext_resource type="PackedScene" uid="uid://bdpe0in6t3f84" path="res://scenes/hud.tscn" id="11_ya4ey"]
 [ext_resource type="Texture2D" uid="uid://b6q22x87h6as4" path="res://assets/img/parallax/parallax-con aire.png" id="11_yq6so"]
 [ext_resource type="Script" uid="uid://dtel6iu06o1tn" path="res://scripts/day_night_cycle.gd" id="12_eb6dy"]
-[ext_resource type="PackedScene" uid="uid://cfwmegs4h1pd1" path="res://scenes/power_up.tscn" id="13_gqmmt"]
 [ext_resource type="Texture2D" uid="uid://c06gx7dr2hmoi" path="res://assets/img/parallax/parallax-nuevo-arboles-2.png" id="13_tel4y"]
 [ext_resource type="Texture2D" uid="uid://c87g586k4rkis" path="res://assets/img/parallax/parallaxjujuy/fondo_1.png" id="13_yq6so"]
 [ext_resource type="Texture2D" uid="uid://c40wg662eqw3h" path="res://assets/img/parallax/parallax-nuevo-cactus.png" id="14_qkpxi"]
+[ext_resource type="PackedScene" uid="uid://bxwyycl75xmc8" path="res://scenes/muralla_tribu.tscn" id="15_yq6so"]
 [ext_resource type="AudioStream" uid="uid://dmxfq5vavwy5r" path="res://assets/sound/birds.mp3" id="16_muem4"]
 [ext_resource type="PackedScene" uid="uid://tmd0h4oma52p" path="res://scenes/hut.tscn" id="17_muem4"]
+[ext_resource type="PackedScene" uid="uid://dffibcq8yx4ff" path="res://scenes/muralla_enemiga.tscn" id="17_qkpxi"]
 [ext_resource type="PackedScene" uid="uid://umlahfsnucks" path="res://scenes/hut_enemigo.tscn" id="19_0ld40"]
 [ext_resource type="AudioStream" uid="uid://co2iwkedlkwty" path="res://assets/sound/Ethnic Drums  Tribal Music Background for Videos [No Copyright].mp3" id="21_og1vs"]
-[ext_resource type="PackedScene" uid="uid://cyfvjbgy7ydwc" path="res://scenes/tutorial.tscn" id="26_vxglm"]
+[ext_resource type="Script" uid="uid://78h00os5anau" path="res://scripts/game_manager_2.gd" id="25_og1vs"]
+[ext_resource type="PackedScene" uid="uid://dfmqmdfplwaa6" path="res://scenes/objetivos.tscn" id="25_pibwh"]
+[ext_resource type="Script" uid="uid://db0r8xp5utovh" path="res://scripts/base_spawner_2.gd" id="25_vxglm"]
+[ext_resource type="PackedScene" uid="uid://cyfvjbgy7ydwc" path="res://scenes/controles.tscn" id="26_vxglm"]
+[ext_resource type="PackedScene" uid="uid://f45wojucvxx6" path="res://scenes/enemy_2.tscn" id="26_yq6so"]
+[ext_resource type="PackedScene" uid="uid://df28lywfiv1bg" path="res://scenes/allied_2_customRange.tscn" id="27_5q0nq"]
+[ext_resource type="PackedScene" uid="uid://if70u5c5so77" path="res://scenes/Allied_1.tscn" id="27_dgi5k"]
+[ext_resource type="PackedScene" uid="uid://c57j15065au41" path="res://scenes/enemy_1.tscn" id="27_vxglm"]
+[ext_resource type="Texture2D" uid="uid://btfvb60do88jx" path="res://assets/img/SuriGames_v2.png" id="27_yq6so"]
+[ext_resource type="PackedScene" uid="uid://1dies20i84mc" path="res://scenes/introduccion.tscn" id="28_5poiv"]
+[ext_resource type="PackedScene" uid="uid://fvgpcsm2h5nm" path="res://scenes/enemy_1_customRange.tscn" id="28_tel4y"]
+[ext_resource type="Texture2D" uid="uid://cao2hu7accqv6" path="res://assets/img/Yatiri/Escenario/algarrobo_1.png" id="30_fv21b"]
+[ext_resource type="Texture2D" uid="uid://dd6wm8kdppytc" path="res://assets/img/Yatiri/Escenario/Empaladiza.png" id="35_j8jky"]
+[ext_resource type="Shader" uid="uid://d2s77gebv4ra8" path="res://shaders/damage.gdshader" id="36_fuf3a"]
+[ext_resource type="Texture2D" uid="uid://bsynl3770v1uq" path="res://assets/img/Muralla Enemiga/Muralla_enemiga.png" id="37_pibwh"]
+[ext_resource type="PackedScene" uid="uid://bqdweusddi66a" path="res://scenes/granja_milicia_1.tscn" id="38_pibwh"]
+
+[sub_resource type="Shader" id="Shader_ixsww"]
+code = "shader_type canvas_item;
+
+// 🔹 Export para manejar desde el inspector de Godot
+uniform bool effect_enabled = false;
+uniform vec3 flash_color : source_color = vec3(1.0,0.0,0.0);
+uniform vec3 base_color : source_color = vec3(1.0,1.0,1.0); // color base de tu sprite
+
+void fragment() {
+    vec4 tex = texture(TEXTURE, UV);
+    
+    // 🔹 Aplicar el color base del sprite (por ejemplo, tu tono oscuro)
+    vec4 colored_tex = tex * vec4(base_color, 1.0);
+    
+    if (effect_enabled) {
+        // 🔹 Mezcla con el color del flash
+        COLOR = mix(colored_tex, vec4(flash_color, tex.a), 0.7);
+    } else {
+        COLOR = colored_tex;
+    }
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kmb1v"]
+shader = SubResource("Shader_ixsww")
+shader_parameter/effect_enabled = false
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/base_color = Color(0.851769, 0.851769, 0.851769, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tel4y"]
+size = Vector2(105, 168.813)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_c6pm6"]
+shader = ExtResource("36_fuf3a")
+shader_parameter/effect_enabled = false
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/base_color = Color(1, 1, 1, 1)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sugp2"]
 texture = ExtResource("2_0wfyh")
@@ -524,177 +580,388 @@ shader_parameter/is_canvas_group = false
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_tel4y"]
 
-[sub_resource type="GDScript" id="GDScript_ya4ey"]
-script/source = "extends Node2D
-
-@export var archer_scene: PackedScene   
-@export var tribe_size: int = 3      
-@export var spacing: float = 60.0     
-@export var start_position: Vector2 = Vector2(100, 300)  
-@export var attack_interval: float = 5.0  
-
-var tribe: Array = []
-
-func _ready() -> void:
-	_spawn_tribe()
-	_start_attack_timer()
-
-func _spawn_tribe() -> void:
-	for i in range(tribe_size):
-		var archer = archer_scene.instantiate()
-		add_child(archer)
-
-		var random_offset = randf_range(-40.0, 40.0)
-		archer.position = start_position + Vector2(i * spacing + random_offset, 0)
-		tribe.append(archer)
-
-		Global.add_tribe_member()
-		
-		if archer.has_signal(\"died\"):
-			archer.died.connect(func():
-				Global.remove_tribe_member())
-
-func _start_attack_timer() -> void:
-	var timer = Timer.new()
-	timer.wait_time = attack_interval
-	timer.autostart = true
-	timer.one_shot = false
-	add_child(timer)
-	timer.timeout.connect(_on_attack_timeout)
-
-func _on_attack_timeout() -> void:
-	if get_tree().get_nodes_in_group(\"Enemy\").is_empty():
-		return
-
-	for archer in tribe:
-		if archer and archer.is_inside_tree():
-			var delay = randf_range(0.0, 6.5)  
-			get_tree().create_timer(delay).timeout.connect(func():
-				if archer and archer.is_inside_tree():
-					archer.do_attack())  
-"
-
-[node name="Main" type="Node2D"]
+[node name="Main" type="Node2D" node_paths=PackedStringArray("player", "tilemap", "introduccion", "tutorial", "objetivos")]
+scale = Vector2(1, 1.0058)
 script = ExtResource("1_o5qli")
+player = NodePath("Player2")
+tilemap = NodePath("Visuales/TileMap")
+introduccion = NodePath("Visuales/CanvasLayer2/Introduccion")
+tutorial = NodePath("Visuales/CanvasLayer2/Tutorial_Controles")
+objetivos = NodePath("Visuales/CanvasLayer2/Objetivos")
+monedas_init = 20
+potions_init = 15
 
-[node name="CanvasLayer2" type="CanvasLayer" parent="."]
-process_mode = 3
+[node name="Objetivos" type="Node2D" parent="." node_paths=PackedStringArray("objetivo_1", "objetivo_2", "objetivo_3", "objetivo_4", "objetivo_5", "objetivo_6")]
+script = ExtResource("2_5he1u")
+objetivo_1 = NodePath("objetivo1")
+objetivo_2 = NodePath("objetivo2")
+objetivo_3 = NodePath("objetivo3")
+objetivo_4 = NodePath("objetivo4")
+objetivo_5 = NodePath("objetivo5")
+objetivo_6 = NodePath("objetivo6")
 
-[node name="TransitionControl" parent="CanvasLayer2" instance=ExtResource("2_2wyq8")]
+[node name="objetivo1" type="Node2D" parent="Objetivos"]
+script = ExtResource("2_c6pm6")
+quest_name = "Aprendiendo"
+quest_desc = "Leer Controles"
+completed_text = "Bien"
+quest_status = 1
+metadata/_custom_type_script = "uid://dk5uvb0ovvles"
+
+[node name="objetivo2" type="Node2D" parent="Objetivos"]
+script = ExtResource("2_c6pm6")
+quest_name = "Ver ayuda"
+quest_desc = "Leer consejos (Tecla \"P\")"
+completed_text = "Bien2"
+metadata/_custom_type_script = "uid://dk5uvb0ovvles"
+
+[node name="objetivo3" type="Node2D" parent="Objetivos"]
+script = ExtResource("2_c6pm6")
+quest_name = "Mejorar la tribu"
+quest_desc = "Reparar un edificio de reclutamiento."
+completed_text = "Bien2"
+reward_monedas = 10
+metadata/_custom_type_script = "uid://dk5uvb0ovvles"
+
+[node name="objetivo4" type="Node2D" parent="Objetivos"]
+script = ExtResource("2_c6pm6")
+quest_name = "Mejorar la tribu"
+quest_desc = "Reclutar una unidad"
+completed_text = "Bien2"
+reward_monedas = 10
+metadata/_custom_type_script = "uid://dk5uvb0ovvles"
+
+[node name="objetivo5" type="Node2D" parent="Objetivos"]
+script = ExtResource("2_c6pm6")
+quest_name = "Regalos del destino"
+quest_desc = "Prueba el ataque magico (Tecla \"L\")"
+completed_text = "Bien2"
+reward_pociones = 6
+metadata/_custom_type_script = "uid://dk5uvb0ovvles"
+
+[node name="objetivo6" type="Node2D" parent="Objetivos"]
+script = ExtResource("2_c6pm6")
+quest_name = "Cuidando la tribu"
+quest_desc = "Destruye la cueva de los Ziches"
+completed_text = "Bien2"
+metadata/_custom_type_script = "uid://dk5uvb0ovvles"
+
+[node name="SpawnPos_Allies" type="Marker2D" parent="."]
+position = Vector2(-1157, 346.987)
+scale = Vector2(1, 0.994233)
+
+[node name="Sprite2D" type="Sprite2D" parent="SpawnPos_Allies"]
 visible = false
+modulate = Color(1, 1, 1, 0.121569)
+position = Vector2(0, -15)
+scale = Vector2(0.07, 0.07)
+texture = ExtResource("27_yq6so")
 
-[node name="Tutorial" parent="CanvasLayer2" instance=ExtResource("26_vxglm")]
+[node name="Granja_Milicia_Seg" parent="." instance=ExtResource("3_fuf3a")]
+position = Vector2(-801, 349.97)
+scale = Vector2(1, 0.994233)
+
+[node name="Granja_Milicia_Arq" parent="." instance=ExtResource("4_pibwh")]
+position = Vector2(-1395, 349.97)
+scale = Vector2(1, 0.994233)
+
+[node name="Granja_Milicia_Grand" parent="." instance=ExtResource("38_pibwh")]
+z_index = -2
+position = Vector2(-1015, 352.953)
+
+[node name="Hut" parent="." instance=ExtResource("17_muem4")]
+z_index = -2
+position = Vector2(-1185, 316.166)
+scale = Vector2(0.525, 0.525)
+
+[node name="MurallaTribu2" parent="." instance=ExtResource("15_yq6so")]
+z_index = -4
+position = Vector2(-482, 314.178)
+max_health = 200
+costo_reparacion = 1
+
+[node name="SpawnPos_Enemies" type="Marker2D" parent="."]
+position = Vector2(2209, 347.982)
+scale = Vector2(1, 0.994233)
+
+[node name="HutEnemigo" parent="." instance=ExtResource("19_0ld40")]
+position = Vector2(2148, 348.976)
+scale = Vector2(0.545, 0.545)
+health = 1200
+
+[node name="MurallaEnemiga" parent="." instance=ExtResource("17_qkpxi")]
+position = Vector2(1518, 295.287)
+health = 600
+
+[node name="Player2" parent="." instance=ExtResource("10_fuf3a")]
+position = Vector2(-1206, 325.114)
+
+[node name="Edificios_Propios" type="Node" parent="."]
+
+[node name="Edificios_Enemigos" type="Node" parent="."]
+
+[node name="GameManager2" type="Node" parent="." node_paths=PackedStringArray("SpriteCielo", "Sprite7Colores", "SpriteNubes", "allied_spawner", "enemy_spawner")]
+script = ExtResource("25_og1vs")
+tiempo_dia = 30.0
+tiempo_noche = 30.0
+SpriteCielo = NodePath("../Visuales/ParallaxJujuy/ParallaxLayer/Cielo")
+Sprite7Colores = NodePath("../Visuales/ParallaxJujuy/ParallaxLayer4/7Colores")
+SpriteNubes = NodePath("../Visuales/ParallaxJujuy/ParallaxLayer2/Nubes")
+allied_spawner = NodePath("AlliedSpawner")
+aliado_1_escena = ExtResource("27_dgi5k")
+cant_Aliado_1_dia = 0.0
+aliado_2_escena = ExtResource("27_5q0nq")
+cant_Aliado_2_dia = 0.0
+enemy_spawner = NodePath("EnemySpawner")
+enemigo_1_escena = ExtResource("27_vxglm")
+cant_Enemigo_1_noche = 0.75
+enemigo_2_escena = ExtResource("26_yq6so")
+cant_Enemigo_2_noche = 0.25
+enemigo_3_escena = ExtResource("28_tel4y")
+cant_Enemigo_3_noche = 0.5
+
+[node name="EnemySpawner" type="Node" parent="GameManager2" node_paths=PackedStringArray("spawn_marker", "spawn_timer")]
+script = ExtResource("25_vxglm")
+spawn_marker = NodePath("../../SpawnPos_Enemies")
+spawn_timer = NodePath("SpawnTimer")
+
+[node name="SpawnTimer" type="Timer" parent="GameManager2/EnemySpawner"]
+
+[node name="AlliedSpawner" type="Node" parent="GameManager2" node_paths=PackedStringArray("spawn_marker", "spawn_timer")]
+script = ExtResource("25_vxglm")
+spawn_marker = NodePath("../../SpawnPos_Allies")
+spawn_timer = NodePath("SpawnTimer")
+
+[node name="SpawnTimer" type="Timer" parent="GameManager2/AlliedSpawner"]
+wait_time = 0.2
+
+[node name="Paredes invisibles" type="Node" parent="."]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Paredes invisibles"]
+z_index = -2
+position = Vector2(-2259, 284)
+disable_mode = 1
+
+[node name="Algarrobo2" type="Sprite2D" parent="Paredes invisibles/StaticBody2D"]
 visible = false
+position = Vector2(17.001, -49)
+scale = Vector2(1.79404, 2.44935)
+texture = ExtResource("30_fv21b")
 
-[node name="TileMap" type="TileMapLayer" parent="." groups=["Ground"]]
+[node name="Muralla" type="Sprite2D" parent="Paredes invisibles/StaticBody2D"]
+y_sort_enabled = true
+texture_filter = 1
+material = SubResource("ShaderMaterial_kmb1v")
+position = Vector2(507, 21)
+scale = Vector2(3.5, 3.5)
+texture = ExtResource("35_j8jky")
+flip_h = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Paredes invisibles/StaticBody2D"]
+position = Vector2(509, -9)
+shape = SubResource("RectangleShape2D_tel4y")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="Paredes invisibles"]
+z_index = -2
+position = Vector2(3143, 382)
+
+[node name="Muralla" type="Sprite2D" parent="Paredes invisibles/StaticBody2D2"]
+modulate = Color(0.755386, 0.755386, 0.755386, 1)
+texture_filter = 1
+material = SubResource("ShaderMaterial_c6pm6")
+position = Vector2(-20.9998, -77.0001)
+scale = Vector2(2.5, 2.5145)
+texture = ExtResource("37_pibwh")
+flip_h = true
+
+[node name="Muralla2" type="Sprite2D" parent="Paredes invisibles/StaticBody2D2/Muralla"]
+modulate = Color(0.755386, 0.755386, 0.755386, 1)
+texture_filter = 1
+material = SubResource("ShaderMaterial_c6pm6")
+position = Vector2(117.6, -15.1123)
+scale = Vector2(1.58914, 1.80272)
+texture = ExtResource("37_pibwh")
+flip_h = true
+
+[node name="Muralla" type="Sprite2D" parent="Paredes invisibles/StaticBody2D2/Muralla"]
+modulate = Color(0.755386, 0.755386, 0.755386, 1)
+texture_filter = 1
+material = SubResource("ShaderMaterial_c6pm6")
+position = Vector2(56.5749, -22.0149)
+scale = Vector2(1.90263, 2.19993)
+texture = ExtResource("37_pibwh")
+flip_h = true
+
+[node name="Algarrobo1" type="Sprite2D" parent="Paredes invisibles/StaticBody2D2"]
+visible = false
+position = Vector2(-20.999, -103)
+scale = Vector2(1.33942, 1.56504)
+texture = ExtResource("30_fv21b")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Paredes invisibles/StaticBody2D2"]
+position = Vector2(-26, -87)
+shape = SubResource("RectangleShape2D_tel4y")
+
+[node name="Audio" type="Node" parent="."]
+
+[node name="Sfx" type="AudioStreamPlayer2D" parent="Audio"]
+scale = Vector2(1, 1.0058)
+stream = ExtResource("16_muem4")
+autoplay = true
+bus = &"SFX"
+
+[node name="Music" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("21_og1vs")
+volume_db = -25.46
+autoplay = true
+bus = &"Musica"
+
+[node name="Visuales" type="Node" parent="."]
+
+[node name="TileMap" type="TileMapLayer" parent="Visuales" groups=["Ground"]]
 modulate = Color(0.448066, 0.448067, 0.448066, 1)
 texture_filter = 1
-position = Vector2(-6, 94)
+position = Vector2(-6, 94.5452)
+scale = Vector2(1, 1.0058)
 tile_map_data = PackedByteArray("AAD0/xAAAAABAAEAAAD1/xAAAAABAAEAAAD2/xAAAAACAAEAAAD3/xAAAAADAAEAAAD4/xAAAAABAAEAAAD5/xAAAAACAAEAAAD6/xAAAAADAAEAAAD7/xAAAAABAAEAAAD8/xAAAAACAAEAAAD9/xAAAAADAAEAAAD+/xAAAAABAAEAAAD//xAAAAACAAEAAAAAABAAAAADAAEAAAABABAAAAABAAEAAAACABAAAAACAAEAAAADABAAAAADAAEAAAAEABAAAAABAAEAAAAFABAAAAACAAEAAAAGABAAAAADAAEAAAAHABAAAAABAAEAAAAIABAAAAACAAEAAAAJABAAAAADAAEAAAAKABAAAAABAAEAAAALABAAAAACAAEAAAAMABAAAAADAAEAAAANABAAAAABAAEAAAAOABAAAAACAAEAAAAPABAAAAADAAEAAAAQABAAAAABAAEAAAARABAAAAACAAEAAAASABAAAAADAAEAAAATABAAAAABAAEAAAAUABAAAAACAAEAAAAVABAAAAADAAEAAAAWABAAAAABAAEAAAAXABAAAAACAAEAAAAYABAAAAADAAEAAAAZABAAAAABAAEAAAAaABAAAAACAAEAAAAbABAAAAADAAEAAAAcABAAAAABAAEAAAAdABAAAAACAAEAAAAeABAAAAADAAEAAAAfABAAAAABAAEAAAAgABAAAAACAAEAAAAhABAAAAADAAEAAAAiABAAAAABAAEAAAAjABAAAAACAAEAAAAkABAAAAADAAEAAAAlABAAAAABAAEAAAAmABAAAAACAAEAAAAnABAAAAADAAEAAAAoABAAAAABAAEAAAApABAAAAACAAEAAAAqABAAAAADAAEAAAArABAAAAABAAEAAAAsABAAAAACAAEAAAAtABAAAAADAAEAAAAuABAAAAABAAEAAAAvABAAAAACAAEAAAAwABAAAAADAAEAAAAxABAAAAABAAEAAAAyABAAAAACAAEAAAAzABAAAAADAAEAAAA0ABAAAAADAAEAAAD1/xEAAAABAAIAAAD2/xEAAAACAAIAAAD3/xEAAAADAAIAAAD4/xEAAAABAAIAAAD5/xEAAAACAAIAAAD6/xEAAAADAAIAAAD7/xEAAAABAAIAAAD8/xEAAAACAAIAAAD9/xEAAAADAAIAAAD+/xEAAAABAAIAAAD//xEAAAACAAIAAAAAABEAAAADAAIAAAABABEAAAABAAIAAAACABEAAAACAAIAAAADABEAAAADAAIAAAAEABEAAAABAAIAAAAFABEAAAACAAIAAAAGABEAAAADAAIAAAAHABEAAAABAAIAAAAIABEAAAACAAIAAAAJABEAAAADAAIAAAAKABEAAAABAAIAAAALABEAAAACAAIAAAAMABEAAAADAAIAAAANABEAAAABAAIAAAAOABEAAAACAAIAAAAPABEAAAADAAIAAAAQABEAAAABAAIAAAARABEAAAACAAIAAAASABEAAAADAAIAAAATABEAAAABAAIAAAAUABEAAAACAAIAAAAVABEAAAADAAIAAAAWABEAAAABAAIAAAAXABEAAAACAAIAAAAYABEAAAADAAIAAAAZABEAAAABAAIAAAAaABEAAAACAAIAAAAbABEAAAADAAIAAAAcABEAAAABAAIAAAAdABEAAAACAAIAAAAeABEAAAADAAIAAAAfABEAAAABAAIAAAAgABEAAAACAAIAAAAhABEAAAADAAIAAAAiABEAAAABAAIAAAAjABEAAAACAAIAAAAkABEAAAADAAIAAAAlABEAAAABAAIAAAAmABEAAAACAAIAAAAnABEAAAADAAIAAAAoABEAAAABAAIAAAApABEAAAACAAIAAAAqABEAAAADAAIAAAArABEAAAABAAIAAAAsABEAAAACAAIAAAAtABEAAAADAAIAAAAuABEAAAABAAIAAAAvABEAAAACAAIAAAAwABEAAAADAAIAAAAxABEAAAABAAIAAAAyABEAAAACAAIAAAAzABEAAAADAAIAAAD0/xEAAAABAAIAAAA0ABEAAAADAAIAAAA0AA8AAAADAAAAAAD0/w8AAAABAAAAAAD1/w8AAAABAAAAAAD2/w8AAAACAAAAAAD3/w8AAAADAAAAAAD4/w8AAAABAAAAAAD5/w8AAAACAAAAAAD6/w8AAAADAAAAAAD7/w8AAAABAAAAAAD8/w8AAAACAAAAAAD9/w8AAAADAAAAAAD+/w8AAAABAAAAAAD//w8AAAACAAAAAAAAAA8AAAADAAAAAAABAA8AAAABAAAAAAACAA8AAAACAAAAAAADAA8AAAADAAAAAAAEAA8AAAABAAAAAAAFAA8AAAACAAAAAAAGAA8AAAADAAAAAAAHAA8AAAABAAAAAAAIAA8AAAACAAAAAAAJAA8AAAADAAAAAAAKAA8AAAABAAAAAAALAA8AAAACAAAAAAAMAA8AAAADAAAAAAANAA8AAAABAAAAAAAOAA8AAAACAAAAAAAPAA8AAAADAAAAAAAQAA8AAAABAAAAAAARAA8AAAACAAAAAAASAA8AAAADAAAAAAATAA8AAAABAAAAAAAUAA8AAAACAAAAAAAVAA8AAAADAAAAAAAWAA8AAAABAAAAAAAXAA8AAAACAAAAAAAYAA8AAAABAAAAAAAZAA8AAAACAAAAAAAaAA8AAAADAAAAAAAbAA8AAAABAAAAAAAcAA8AAAACAAAAAAAdAA8AAAADAAAAAAAeAA8AAAABAAAAAAAfAA8AAAACAAAAAAAgAA8AAAADAAAAAAAhAA8AAAABAAAAAAAiAA8AAAACAAAAAAAjAA8AAAADAAAAAAAkAA8AAAABAAAAAAAlAA8AAAACAAAAAAAmAA8AAAADAAAAAAAnAA8AAAABAAAAAAAoAA8AAAACAAAAAAApAA8AAAABAAAAAAAqAA8AAAACAAAAAAArAA8AAAADAAAAAAAsAA8AAAABAAAAAAAtAA8AAAACAAAAAAAuAA8AAAADAAAAAAAvAA8AAAABAAAAAAAwAA8AAAACAAAAAAAxAA8AAAABAAAAAAAyAA8AAAACAAAAAAAzAA8AAAADAAAAAAD1/xIAAAABAAMAAAD2/xIAAAACAAMAAAD3/xIAAAADAAMAAAD1/xMAAAABAAMAAAD2/xMAAAACAAMAAAD3/xMAAAADAAMAAAD1/xQAAAABAAMAAAD2/xQAAAACAAMAAAD3/xQAAAADAAMAAAD4/xUAAAABAAMAAAD5/xUAAAACAAMAAAD6/xUAAAADAAMAAAD1/xUAAAABAAMAAAD2/xUAAAACAAMAAAD3/xUAAAADAAMAAAD7/xUAAAABAAMAAAD8/xUAAAACAAMAAAD9/xUAAAADAAMAAAD+/xUAAAABAAMAAAD//xUAAAACAAMAAAAAABUAAAADAAMAAAABABUAAAABAAMAAAACABUAAAABAAMAAAADABUAAAACAAMAAAABABQAAAABAAMAAAACABQAAAABAAMAAAADABQAAAACAAMAAAAEABQAAAADAAMAAAAFABQAAAABAAMAAAAGABQAAAACAAMAAAABABMAAAABAAMAAAACABMAAAABAAMAAAADABMAAAACAAMAAAABABIAAAABAAMAAAACABIAAAACAAMAAAADABIAAAABAAMAAAD+/xIAAAABAAMAAAD//xIAAAACAAMAAAAAABIAAAADAAMAAAD7/xIAAAABAAMAAAD8/xIAAAACAAMAAAD9/xIAAAADAAMAAAD4/xIAAAABAAMAAAD5/xIAAAACAAMAAAD6/xIAAAADAAMAAAD4/xMAAAABAAMAAAD5/xMAAAACAAMAAAD6/xMAAAADAAMAAAD7/xMAAAABAAMAAAD8/xMAAAACAAMAAAD9/xMAAAADAAMAAAD+/xMAAAABAAMAAAD//xMAAAACAAMAAAAAABMAAAADAAMAAAD+/xQAAAABAAMAAAD//xQAAAACAAMAAAAAABQAAAADAAMAAAD7/xQAAAABAAMAAAD8/xQAAAACAAMAAAD9/xQAAAADAAMAAAD4/xQAAAABAAMAAAD5/xQAAAACAAMAAAD6/xQAAAADAAMAAAAEABIAAAACAAMAAAAFABIAAAADAAMAAAAGABIAAAABAAMAAAAHABIAAAACAAMAAAAIABIAAAADAAMAAAAJABIAAAABAAMAAAAKABIAAAACAAMAAAALABIAAAADAAMAAAAMABIAAAABAAMAAAANABIAAAACAAMAAAAOABIAAAADAAMAAAAPABIAAAABAAMAAAAQABIAAAACAAMAAAARABIAAAADAAMAAAASABIAAAABAAMAAAATABIAAAACAAMAAAAUABIAAAADAAMAAAAVABIAAAABAAMAAAAWABIAAAACAAMAAAAXABIAAAADAAMAAAAYABIAAAABAAMAAAAZABIAAAACAAMAAAAaABIAAAADAAMAAAAbABIAAAABAAMAAAAcABIAAAACAAMAAAAdABIAAAADAAMAAAAeABIAAAABAAMAAAAfABIAAAACAAMAAAAgABIAAAADAAMAAAAhABIAAAABAAMAAAAiABIAAAACAAMAAAAjABIAAAADAAMAAAAkABIAAAABAAMAAAAlABIAAAACAAMAAAAmABIAAAABAAMAAAAnABIAAAACAAMAAAAoABIAAAADAAMAAAApABIAAAABAAMAAAAqABIAAAACAAMAAAArABIAAAADAAMAAAAsABIAAAABAAMAAAAtABIAAAACAAMAAAAuABIAAAADAAMAAAAvABIAAAABAAMAAAAwABIAAAACAAMAAAAxABIAAAADAAMAAAAyABIAAAACAAMAAAAzABIAAAADAAMAAAAxABMAAAADAAMAAAAyABMAAAACAAMAAAAzABMAAAADAAMAAAAxABQAAAADAAMAAAAyABQAAAACAAMAAAAzABQAAAADAAMAAAAxABUAAAADAAMAAAAyABUAAAACAAMAAAAzABUAAAADAAMAAAAxABYAAAADAAMAAAAyABYAAAACAAMAAAAzABYAAAADAAMAAAAxABcAAAADAAMAAAAyABcAAAACAAMAAAAzABcAAAADAAMAAAAvABcAAAABAAMAAAAwABcAAAACAAMAAAAsABcAAAABAAMAAAAtABcAAAACAAMAAAAuABcAAAADAAMAAAApABcAAAABAAMAAAAqABcAAAACAAMAAAArABcAAAADAAMAAAAmABcAAAABAAMAAAAnABcAAAACAAMAAAAoABcAAAADAAMAAAAjABcAAAABAAMAAAAkABcAAAACAAMAAAAlABcAAAADAAMAAAAgABcAAAACAAMAAAAhABcAAAADAAMAAAAiABcAAAADAAMAAAAgABYAAAABAAMAAAAhABYAAAACAAMAAAAiABYAAAADAAMAAAAdABYAAAABAAMAAAAeABYAAAACAAMAAAAfABYAAAADAAMAAAAaABYAAAACAAMAAAAbABYAAAADAAMAAAAcABYAAAADAAMAAAAXABYAAAACAAMAAAAYABYAAAADAAMAAAAZABYAAAABAAMAAAAXABUAAAABAAMAAAAYABUAAAACAAMAAAAZABUAAAADAAMAAAAXABQAAAABAAMAAAAYABQAAAACAAMAAAAZABQAAAADAAMAAAAXABMAAAABAAMAAAAYABMAAAACAAMAAAAZABMAAAADAAMAAAAaABMAAAABAAMAAAAbABMAAAACAAMAAAAcABMAAAADAAMAAAAdABMAAAABAAMAAAAeABMAAAACAAMAAAAfABMAAAADAAMAAAAgABMAAAABAAMAAAAhABMAAAACAAMAAAAiABMAAAADAAMAAAAjABMAAAABAAMAAAAkABMAAAACAAMAAAAlABMAAAADAAMAAAAmABMAAAABAAMAAAAnABMAAAACAAMAAAAoABMAAAADAAMAAAAvABMAAAABAAMAAAAwABMAAAACAAMAAAAsABMAAAABAAMAAAAtABMAAAACAAMAAAAuABMAAAADAAMAAAApABMAAAABAAMAAAAqABMAAAACAAMAAAArABMAAAADAAMAAAAmABQAAAABAAMAAAAnABQAAAACAAMAAAAoABQAAAADAAMAAAAmABUAAAABAAMAAAAnABUAAAACAAMAAAAoABUAAAADAAMAAAAjABUAAAABAAMAAAAkABUAAAACAAMAAAAlABUAAAADAAMAAAAjABQAAAABAAMAAAAkABQAAAACAAMAAAAlABQAAAADAAMAAAAgABQAAAABAAMAAAAhABQAAAACAAMAAAAiABQAAAADAAMAAAAdABQAAAABAAMAAAAeABQAAAACAAMAAAAfABQAAAADAAMAAAAaABQAAAABAAMAAAAbABQAAAACAAMAAAAcABQAAAADAAMAAAAaABUAAAABAAMAAAAbABUAAAACAAMAAAAcABUAAAADAAMAAAAdABUAAAABAAMAAAAeABUAAAACAAMAAAAfABUAAAADAAMAAAAgABUAAAABAAMAAAAhABUAAAACAAMAAAAiABUAAAADAAMAAAApABQAAAABAAMAAAAqABQAAAACAAMAAAArABQAAAADAAMAAAAsABQAAAABAAMAAAAtABQAAAACAAMAAAAuABQAAAADAAMAAAAvABQAAAABAAMAAAAwABQAAAACAAMAAAAvABUAAAABAAMAAAAwABUAAAACAAMAAAAsABUAAAABAAMAAAAtABUAAAACAAMAAAAuABUAAAADAAMAAAApABUAAAABAAMAAAAqABUAAAACAAMAAAArABUAAAADAAMAAAAmABYAAAABAAMAAAAnABYAAAACAAMAAAAoABYAAAADAAMAAAApABYAAAABAAMAAAAqABYAAAACAAMAAAArABYAAAADAAMAAAAsABYAAAABAAMAAAAtABYAAAACAAMAAAAuABYAAAADAAMAAAAvABYAAAABAAMAAAAwABYAAAACAAMAAAAjABYAAAABAAMAAAAkABYAAAACAAMAAAAlABYAAAADAAMAAAAUABYAAAACAAMAAAAVABYAAAADAAMAAAAWABYAAAABAAMAAAARABYAAAABAAMAAAASABYAAAACAAMAAAATABYAAAABAAMAAAAOABYAAAACAAMAAAAPABYAAAADAAMAAAAQABYAAAADAAMAAAAOABUAAAABAAMAAAAPABUAAAACAAMAAAAQABUAAAADAAMAAAALABUAAAABAAMAAAAMABUAAAACAAMAAAANABUAAAADAAMAAAAIABUAAAABAAMAAAAJABUAAAACAAMAAAAKABUAAAADAAMAAAAFABUAAAABAAMAAAAGABUAAAACAAMAAAAHABUAAAADAAMAAAAEABMAAAADAAMAAAAFABMAAAABAAMAAAAGABMAAAACAAMAAAAHABMAAAADAAMAAAAIABMAAAABAAMAAAAJABMAAAACAAMAAAAKABMAAAADAAMAAAALABMAAAABAAMAAAAMABMAAAACAAMAAAANABMAAAADAAMAAAAOABMAAAABAAMAAAAPABMAAAACAAMAAAAQABMAAAADAAMAAAARABMAAAABAAMAAAASABMAAAACAAMAAAATABMAAAADAAMAAAAUABMAAAABAAMAAAAVABMAAAACAAMAAAAWABMAAAADAAMAAAARABQAAAABAAMAAAASABQAAAACAAMAAAATABQAAAADAAMAAAAOABQAAAABAAMAAAAPABQAAAACAAMAAAAQABQAAAADAAMAAAALABQAAAABAAMAAAAMABQAAAACAAMAAAANABQAAAADAAMAAAAIABQAAAABAAMAAAAJABQAAAACAAMAAAAKABQAAAADAAMAAAAHABQAAAADAAMAAAAUABQAAAABAAMAAAAVABQAAAACAAMAAAAWABQAAAADAAMAAAAUABUAAAABAAMAAAAVABUAAAACAAMAAAAWABUAAAADAAMAAAARABUAAAABAAMAAAASABUAAAACAAMAAAATABUAAAADAAMAAAAEABUAAAADAAMAAAD1/xYAAAABAAMAAAD2/xYAAAACAAMAAAD3/xYAAAADAAMAAAD1/xcAAAABAAMAAAD2/xcAAAACAAMAAAD3/xcAAAADAAMAAAD4/xcAAAABAAMAAAD5/xcAAAACAAMAAAD6/xcAAAADAAMAAAD7/xcAAAABAAMAAAD8/xcAAAACAAMAAAD9/xcAAAADAAMAAAD+/xcAAAABAAMAAAD//xcAAAACAAMAAAAAABcAAAADAAMAAAABABcAAAABAAMAAAACABcAAAACAAMAAAADABcAAAADAAMAAAAEABcAAAABAAMAAAAFABcAAAACAAMAAAAGABcAAAADAAMAAAAHABcAAAABAAMAAAAIABcAAAACAAMAAAAJABcAAAADAAMAAAAKABcAAAABAAMAAAALABcAAAACAAMAAAAMABcAAAADAAMAAAANABcAAAABAAMAAAAOABcAAAACAAMAAAAPABcAAAADAAMAAAAQABcAAAABAAMAAAARABcAAAACAAMAAAASABcAAAADAAMAAAATABcAAAABAAMAAAAUABcAAAACAAMAAAAVABcAAAADAAMAAAAZABcAAAABAAMAAAAaABcAAAACAAMAAAAbABcAAAADAAMAAAAcABcAAAABAAMAAAAdABcAAAACAAMAAAAeABcAAAADAAMAAAAfABcAAAABAAMAAAAWABcAAAABAAMAAAAXABcAAAACAAMAAAAYABcAAAADAAMAAAANABYAAAABAAMAAAAKABYAAAABAAMAAAALABYAAAACAAMAAAAMABYAAAADAAMAAAAHABYAAAABAAMAAAAIABYAAAACAAMAAAAJABYAAAADAAMAAAAEABYAAAABAAMAAAAFABYAAAACAAMAAAAGABYAAAADAAMAAAABABYAAAABAAMAAAACABYAAAACAAMAAAADABYAAAADAAMAAAD+/xYAAAABAAMAAAD//xYAAAACAAMAAAAAABYAAAADAAMAAAD7/xYAAAABAAMAAAD8/xYAAAACAAMAAAD9/xYAAAADAAMAAAD4/xYAAAABAAMAAAD5/xYAAAACAAMAAAD6/xYAAAADAAMAAAD0/xIAAAABAAMAAAD0/xMAAAABAAMAAAD0/xQAAAABAAMAAAD0/xUAAAABAAMAAAD0/xYAAAABAAMAAAD0/xcAAAABAAMAAAA0ABIAAAABAAMAAAA0ABMAAAABAAMAAAA0ABQAAAABAAMAAAA0ABUAAAABAAMAAAA0ABYAAAABAAMAAAA0ABcAAAABAAMAAAA0ABgAAAAEAAQAAAD0/xgAAAAAAAQAAAD1/xgAAAABAAQAAAD2/xgAAAACAAQAAAD3/xgAAAADAAQAAAD4/xgAAAABAAQAAAD5/xgAAAACAAQAAAD6/xgAAAADAAQAAAD7/xgAAAABAAQAAAD8/xgAAAACAAQAAAD9/xgAAAADAAQAAAD+/xgAAAABAAQAAAD//xgAAAACAAQAAAAAABgAAAADAAQAAAABABgAAAABAAQAAAACABgAAAACAAQAAAADABgAAAADAAQAAAAEABgAAAABAAQAAAAFABgAAAACAAQAAAAGABgAAAADAAQAAAAHABgAAAABAAQAAAAIABgAAAACAAQAAAAJABgAAAADAAQAAAAKABgAAAABAAQAAAALABgAAAACAAQAAAAMABgAAAADAAQAAAANABgAAAABAAQAAAAOABgAAAACAAQAAAAPABgAAAADAAQAAAAQABgAAAABAAQAAAARABgAAAACAAQAAAASABgAAAADAAQAAAATABgAAAABAAQAAAAUABgAAAACAAQAAAAVABgAAAADAAQAAAAWABgAAAABAAQAAAAXABgAAAACAAQAAAAYABgAAAADAAQAAAAZABgAAAABAAQAAAAaABgAAAACAAQAAAAbABgAAAADAAQAAAAcABgAAAABAAQAAAAdABgAAAACAAQAAAAeABgAAAADAAQAAAAfABgAAAABAAQAAAAgABgAAAACAAQAAAAhABgAAAADAAQAAAAiABgAAAABAAQAAAAjABgAAAACAAQAAAAkABgAAAADAAQAAAAlABgAAAABAAQAAAAmABgAAAACAAQAAAAnABgAAAADAAQAAAAoABgAAAABAAQAAAApABgAAAACAAQAAAAqABgAAAADAAQAAAArABgAAAABAAQAAAAsABgAAAACAAQAAAAtABgAAAADAAQAAAAuABgAAAABAAQAAAAvABgAAAACAAQAAAAwABgAAAADAAQAAAAxABgAAAABAAQAAAAyABgAAAACAAQAAAAzABgAAAADAAQAAAA=")
 tile_set = SubResource("TileSet_jyhfs")
 
-[node name="ParallaxJujuy" type="ParallaxBackground" parent="."]
+[node name="HUD" type="CanvasLayer" parent="Visuales"]
 
-[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxJujuy"]
+[node name="HUD" parent="Visuales/HUD" instance=ExtResource("11_ya4ey")]
+size_flags_horizontal = 0
+size_flags_vertical = 0
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="Visuales"]
+process_mode = 3
+
+[node name="Introduccion" parent="Visuales/CanvasLayer2" instance=ExtResource("28_5poiv")]
+visible = false
+
+[node name="TransitionControl" parent="Visuales/CanvasLayer2" instance=ExtResource("2_2wyq8")]
+visible = false
+
+[node name="Tutorial_Controles" parent="Visuales/CanvasLayer2" instance=ExtResource("26_vxglm")]
+visible = false
+offset_left = 18.0
+offset_top = 8.0
+offset_right = 18.0
+offset_bottom = 8.0
+scale = Vector2(0.92, 0.96)
+
+[node name="Objetivos" parent="Visuales/CanvasLayer2" instance=ExtResource("25_pibwh")]
+visible = false
+offset_left = 50.0
+offset_top = -3.0
+offset_right = 50.0
+offset_bottom = -3.0
+scale = Vector2(0.819285, 0.92)
+
+[node name="ParallaxJujuy" type="ParallaxBackground" parent="Visuales"]
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="Visuales/ParallaxJujuy"]
 motion_mirroring = Vector2(1440, 0)
 
-[node name="Sprite2D" type="Sprite2D" parent="ParallaxJujuy/ParallaxLayer"]
+[node name="Cielo" type="Sprite2D" parent="Visuales/ParallaxJujuy/ParallaxLayer"]
+modulate = Color(0, 0.0883232, 0.175878, 1)
 texture = ExtResource("4_o6xl0")
 centered = false
 
-[node name="ParallaxLayer2" type="ParallaxLayer" parent="ParallaxJujuy"]
+[node name="ParallaxLayer2" type="ParallaxLayer" parent="Visuales/ParallaxJujuy"]
 motion_scale = Vector2(0, 1)
 motion_mirroring = Vector2(1440, 0)
 script = ExtResource("5_85g3d")
 
-[node name="Sprite2D" type="Sprite2D" parent="ParallaxJujuy/ParallaxLayer2"]
+[node name="Nubes" type="Sprite2D" parent="Visuales/ParallaxJujuy/ParallaxLayer2"]
 texture = ExtResource("5_tipki")
 centered = false
 
-[node name="ParallaxLayer3" type="ParallaxLayer" parent="ParallaxJujuy"]
+[node name="ParallaxLayer3" type="ParallaxLayer" parent="Visuales/ParallaxJujuy"]
 motion_scale = Vector2(0.1, 1)
 motion_mirroring = Vector2(1438, 0)
 
-[node name="Sprite2D" type="Sprite2D" parent="ParallaxJujuy/ParallaxLayer3"]
+[node name="Sprite2D" type="Sprite2D" parent="Visuales/ParallaxJujuy/ParallaxLayer3"]
 material = SubResource("ShaderMaterial_yq6so")
 position = Vector2(0, 64)
 texture = ExtResource("10_og1vs")
 centered = false
 
-[node name="ParallaxLayer4" type="ParallaxLayer" parent="ParallaxJujuy"]
+[node name="ParallaxLayer4" type="ParallaxLayer" parent="Visuales/ParallaxJujuy"]
+modulate = Color(0.745581, 0.74558, 0.745582, 1)
 position = Vector2(0, -99)
 motion_scale = Vector2(0.2, 1)
 motion_mirroring = Vector2(1440, 0)
 
-[node name="Sprite2D" type="Sprite2D" parent="ParallaxJujuy/ParallaxLayer4"]
+[node name="7Colores" type="Sprite2D" parent="Visuales/ParallaxJujuy/ParallaxLayer4"]
+modulate = Color(0.646029, 0.646029, 0.646029, 1)
 material = SubResource("ShaderMaterial_tel4y")
 position = Vector2(0, 112)
 texture = ExtResource("11_yq6so")
 centered = false
 
-[node name="ParallaxLayer10" type="ParallaxLayer" parent="ParallaxJujuy"]
+[node name="mountain front" type="ParallaxLayer" parent="Visuales/ParallaxJujuy"]
+modulate = Color(0.775063, 0.775063, 0.775063, 1)
 position = Vector2(0, -99)
 motion_scale = Vector2(0.3, 1)
 motion_mirroring = Vector2(1440, 0)
 
-[node name="Sprite2D" type="Sprite2D" parent="ParallaxJujuy/ParallaxLayer10"]
+[node name="Cerrito" type="Sprite2D" parent="Visuales/ParallaxJujuy/mountain front"]
 modulate = Color(0.710741, 0.710741, 0.710741, 1)
 position = Vector2(418, 329)
 texture = ExtResource("13_yq6so")
 centered = false
 flip_h = true
 
-[node name="ParallaxLayer8" type="ParallaxLayer" parent="ParallaxJujuy"]
-position = Vector2(0, -99)
+[node name="trees back 1" type="ParallaxLayer" parent="Visuales/ParallaxJujuy"]
+visible = false
+modulate = Color(0.724643, 0.724643, 0.724643, 1)
+position = Vector2(-154, 110)
+scale = Vector2(0.6925, 0.52)
 motion_scale = Vector2(0.5, 1)
 motion_mirroring = Vector2(1440, 0)
 
-[node name="Sprite2D" type="Sprite2D" parent="ParallaxJujuy/ParallaxLayer8"]
+[node name="Sprite2D" type="Sprite2D" parent="Visuales/ParallaxJujuy/trees back 1"]
 position = Vector2(-4, 136)
 texture = ExtResource("13_tel4y")
 centered = false
 
-[node name="ParallaxLayer9" type="ParallaxLayer" parent="ParallaxJujuy"]
-position = Vector2(0, -94)
-motion_scale = Vector2(0.7, 1)
+[node name="cactus back1" type="ParallaxLayer" parent="Visuales/ParallaxJujuy"]
+visible = false
+modulate = Color(0.674815, 0.674815, 0.674815, 1)
+position = Vector2(212, -28)
+scale = Vector2(0.8, 0.84)
+motion_scale = Vector2(0.9, 1.286)
 motion_mirroring = Vector2(1440, 0)
 
-[node name="Sprite2D" type="Sprite2D" parent="ParallaxJujuy/ParallaxLayer9"]
+[node name="Sprite2D" type="Sprite2D" parent="Visuales/ParallaxJujuy/cactus back1"]
 position = Vector2(2, 123)
 texture = ExtResource("14_qkpxi")
 centered = false
 
-[node name="Hut" parent="." instance=ExtResource("17_muem4")]
-z_index = -2
-position = Vector2(-1074, 272)
+[node name="trees fron" type="ParallaxLayer" parent="Visuales/ParallaxJujuy"]
+position = Vector2(0, -99)
+motion_scale = Vector2(0.5, 1)
+motion_mirroring = Vector2(1440, 0)
 
-[node name="HutEnemigo" parent="." instance=ExtResource("19_0ld40")]
-position = Vector2(2000, 259)
+[node name="Sprite2D" type="Sprite2D" parent="Visuales/ParallaxJujuy/trees fron"]
+position = Vector2(-4, 136)
+texture = ExtResource("13_tel4y")
+centered = false
 
-[node name="TribeSpawner" type="Node2D" parent="."]
-script = SubResource("GDScript_ya4ey")
-archer_scene = ExtResource("10_choun")
-spacing = 70.0
-start_position = Vector2(-1000, 325)
-attack_interval = 6.0
+[node name="cactus front" type="ParallaxLayer" parent="Visuales/ParallaxJujuy"]
+position = Vector2(0, -94)
+motion_scale = Vector2(0.7, 1)
+motion_mirroring = Vector2(1440, 0)
 
-[node name="EnemySpawner" type="Node2D" parent="."]
-script = ExtResource("11_dp3eg")
-enemy_hut = NodePath("../HutEnemigo")
-spawn_y = 332.0
-spawn_y_range = 1.0
-initial_delay = 10.0
-max_enemies_per_wave = 2
-spawn_interval = 10.0
-wave_interval = 20.0
-enemy2_y_offset = -5.0
-idle_enemies_min = 1
-idle_enemies_max = 3
+[node name="Sprite2D" type="Sprite2D" parent="Visuales/ParallaxJujuy/cactus front"]
+position = Vector2(2, 123)
+texture = ExtResource("14_qkpxi")
+centered = false
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="CanvasLayer" type="CanvasLayer" parent="Visuales"]
 visible = false
 
-[node name="ColorRect" type="ColorRect" parent="CanvasLayer"]
+[node name="ColorRect" type="ColorRect" parent="Visuales/CanvasLayer"]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -705,26 +972,3 @@ script = ExtResource("12_eb6dy")
 day_duration = 3500.0
 night_duration = 150.0
 transition_time = 30.0
-
-[node name="Player" parent="." instance=ExtResource("3_sugp2")]
-process_mode = 3
-position = Vector2(297, 332)
-
-[node name="HUD" type="CanvasLayer" parent="."]
-
-[node name="HUD" parent="HUD" instance=ExtResource("11_ya4ey")]
-size_flags_horizontal = 0
-size_flags_vertical = 0
-
-[node name="PowerUp" parent="." instance=ExtResource("13_gqmmt")]
-z_index = 2
-position = Vector2(905, 332)
-
-[node name="Music" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("21_og1vs")
-volume_db = -17.0
-autoplay = true
-
-[node name="Sfx" type="AudioStreamPlayer2D" parent="."]
-stream = ExtResource("16_muem4")
-autoplay = true
